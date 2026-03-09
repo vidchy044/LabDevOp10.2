@@ -1,0 +1,5 @@
+services:
+  web:
+    image: khakee1234/lab10.2:latest
+    ports:
+      - "8080:80"
