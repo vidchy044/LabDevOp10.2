@@ -37,8 +37,7 @@ jobs:
           key: ${{ secrets.HOST_SSH_PRIVATE_KEY }}
           port: 22
           script: |
-            echo ${{ secrets.DOCKER_HUB_TOKEN }} | docker login --username ${{ secrets.DOCKER_HUB_USERNAME }} --password-stdin
             docker stop lab10-2 || true
             docker rm lab10-2 || true
-            docker pull ${{ secrets.DOCKER_HUB_USERNAME }}/lab10-2:latest
-            docker run -d --name lab10-2 -p 8084:80 --restart unless-stopped ${{ secrets.DOCKER_HUB_USERNAME }}/lab10-2:latest
+            docker pull khakee1234/lab10-2:latest
+            docker run -d --name lab10-2 -p 8084:80 --restart unless-stopped khakee1234/lab10-2:latest
